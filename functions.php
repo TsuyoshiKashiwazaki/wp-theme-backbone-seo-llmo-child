@@ -15,26 +15,16 @@ if (!defined('ABSPATH')) {
  * IMPORTANT: 子テーマのスタイルは親テーマのスタイルの後に読み込む必要があります
  */
 function backbone_child_enqueue_styles() {
-    // フロントエンドキャッシュバスティング設定を取得
     $cache_busting_frontend = get_theme_mod('enable_cache_busting_frontend', false);
 
-    // 親テーマのスタイル
-    wp_enqueue_style(
-        'backbone-parent-style',
-        get_template_directory_uri() . '/style.css',
-        array(),
-        backbone_get_file_version('/style.css', $cache_busting_frontend)
-    );
-
-    // 子テーマのスタイル（親テーマのスタイルに依存）
     wp_enqueue_style(
         'backbone-child-style',
         get_stylesheet_uri(),
-        array('backbone-parent-style'),
+        array('seo-optimus-style'),
         backbone_child_get_file_version('/style.css', $cache_busting_frontend)
     );
 }
-add_action('wp_enqueue_scripts', 'backbone_child_enqueue_styles', 15);
+add_action('wp_enqueue_scripts', 'backbone_child_enqueue_styles', 30);
 
 /**
  * 子テーマの翻訳ファイルを読み込み
@@ -250,8 +240,8 @@ cp ../backbone-seo-llmo/header.php ./header.php
         <div class="card" style="max-width: 100%; margin-top: 20px;">
             <h2>参考リンク</h2>
             <ul style="list-style: disc; padding-left: 20px;">
-                <li><a href="https://wpdocs.osdn.jp/%E5%AD%90%E3%83%86%E3%83%BC%E3%83%9E" target="_blank">WordPress Codex: 子テーマ</a></li>
-                <li><a href="https://github.com/TsuyoshiKashiwazaki/wp-theme-backbone-seo-llmo" target="_blank">親テーマ: Backbone SEO LLMO (GitHub)</a></li>
+                <li><a href="https://developer.wordpress.org/themes/advanced-topics/child-themes/" target="_blank" rel="noopener noreferrer">WordPress Developer: Child Themes</a></li>
+                <li><a href="https://github.com/TsuyoshiKashiwazaki/wp-theme-backbone-seo-llmo" target="_blank" rel="noopener noreferrer">親テーマ: Backbone SEO LLMO (GitHub)</a></li>
             </ul>
         </div>
 

@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>トラブルシューティング - Backbone SEO LLMO Child Theme マニュアル</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <button class="hamburger-btn" aria-label="メニューを開く">&#9776;</button>
+    <nav class="sidebar">
+        <div class="sidebar-header">
+            <h2 style="color:#fff;">Child Theme</h2>
+            <span class="version">v1.0.2</span>
+            <img src="images/main-visual.png" alt="" style="width:100%;border-radius:4px;margin-top:8px;">
+        </div>
+        <ul>
+            <li><a href="index.html">概要</a></li>
+            <li><a href="setup.html">インストール・初期設定</a></li>
+            <li><a href="customization.html">カスタマイズ方法</a></li>
+            <li><a href="troubleshooting.html">トラブルシューティング</a></li>
+        </ul>
+    </nav>
+
+    <main class="content">
+        <h1>トラブルシューティング</h1>
+        <p class="lead">よくある問題とその解決方法をまとめています。</p>
+
+        <section>
+            <h2>よくある問題と解決策</h2>
+
+            <h3>子テーマが表示されない</h3>
+            <p><strong>原因:</strong> <code>style.css</code> のヘッダー情報が不正、またはファイルのパーミッションに問題があります。</p>
+            <div class="step">
+                <div class="step-number">1</div>
+                <div class="step-body">
+                    <p><code>style.css</code> に <code>Theme Name:</code> と <code>Template:</code> が正しく記載されているか確認します。</p>
+                </div>
+            </div>
+            <div class="step">
+                <div class="step-number">2</div>
+                <div class="step-body">
+                    <p>ファイルのパーミッションが <code>644</code>（ディレクトリは <code>755</code>）であることを確認します。</p>
+                </div>
+            </div>
+
+            <h3>「親テーマが見つかりません」エラー</h3>
+            <p><strong>原因:</strong> <code>style.css</code> の <code>Template:</code> の値と親テーマのディレクトリ名が一致していません。</p>
+            <div class="step">
+                <div class="step-number">1</div>
+                <div class="step-body">
+                    <p><code>/wp-content/themes/</code> ディレクトリで親テーマのディレクトリ名を確認します。</p>
+                </div>
+            </div>
+            <div class="step">
+                <div class="step-number">2</div>
+                <div class="step-body">
+                    <p>子テーマの <code>style.css</code> の <code>Template:</code> を親テーマのディレクトリ名と完全に一致させます（大文字小文字も区別）。</p>
+                </div>
+            </div>
+            <div class="callout callout-tip">
+                <p>この子テーマの <code>Template:</code> は <code>backbone-seo-llmo</code> です。GitHubからZIPダウンロードした場合、ディレクトリ名が <code>wp-theme-backbone-seo-llmo-main</code> になっていることがあります。その場合は <code>backbone-seo-llmo</code> にリネームしてください。</p>
+            </div>
+
+            <h4>よくあるパターン</h4>
+            <table>
+                <thead>
+                    <tr>
+                        <th>親テーマディレクトリ名</th>
+                        <th>Template: の設定</th>
+                        <th>結果</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><code>backbone-seo-llmo</code></td>
+                        <td><code>backbone-seo-llmo</code></td>
+                        <td>正常動作</td>
+                    </tr>
+                    <tr>
+                        <td><code>wp-theme-backbone-seo-llmo-main</code>（未リネーム）</td>
+                        <td><code>backbone-seo-llmo</code></td>
+                        <td>エラー（リネームが必要）</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h3>スタイルが適用されない</h3>
+            <p><strong>原因:</strong> スタイルの読み込み順序が正しくないか、ブラウザキャッシュが影響しています。</p>
+            <div class="step">
+                <div class="step-number">1</div>
+                <div class="step-body">
+                    <p><code>functions.php</code> で子テーマのスタイルが親テーマの <code>seo-optimus-style</code> に依存して読み込まれているか確認します。</p>
+                    <pre><code>wp_enqueue_style(
+    'backbone-child-style',
+    get_stylesheet_uri(),
+    array('seo-optimus-style')  // 親テーマのハンドル
+);</code></pre>
+                </div>
+            </div>
+            <div class="step">
+                <div class="step-number">2</div>
+                <div class="step-body">
+                    <p>ブラウザのキャッシュをクリアします（Ctrl+Shift+R / Cmd+Shift+R）。</p>
+                </div>
+            </div>
+            <div class="step">
+                <div class="step-number">3</div>
+                <div class="step-body">
+                    <p>管理画面 &gt; <strong>設定 &gt; パーマリンク</strong> を開き、変更せずに「保存」をクリックします。</p>
+                </div>
+            </div>
+
+            <h3>functions.php のカスタマイズが反映されない</h3>
+            <p><strong>原因:</strong> PHPの文法エラー、またはフックの優先度の問題です。</p>
+            <div class="step">
+                <div class="step-number">1</div>
+                <div class="step-body">
+                    <p>PHPの文法エラーがないか確認します。<code>wp-content/debug.log</code> にエラーが出力されていないかチェックしてください。</p>
+                </div>
+            </div>
+            <div class="step">
+                <div class="step-number">2</div>
+                <div class="step-body">
+                    <p><code>add_action</code> / <code>add_filter</code> の優先度（第3引数）を確認します。親テーマより後に実行したい場合は大きい数値を指定します。</p>
+                </div>
+            </div>
+        </section>
+
+        <section>
+            <h2>よくある質問</h2>
+
+            <h3>Q1. 子テーマに全ファイルをコピーする必要がありますか？</h3>
+            <p><strong>A.</strong> いいえ。カスタマイズしたいファイルだけをコピーしてください。</p>
+
+            <h3>Q2. 親テーマを更新したら子テーマの設定は消えますか？</h3>
+            <p><strong>A.</strong> いいえ、消えません。それが子テーマの最大のメリットです。</p>
+
+            <h3>Q3. 子テーマの functions.php は親テーマを上書きしますか？</h3>
+            <p><strong>A.</strong> いいえ。<code>functions.php</code> だけは特別で、親と子の両方が実行されます（子テーマが先に読み込まれます）。</p>
+
+            <h3>Q4. カスタマイザーの設定はどうなりますか？</h3>
+            <p><strong>A.</strong> カスタマイザーの設定は親テーマと子テーマで共有されます。</p>
+
+            <h3>Q5. 子テーマを無効化したら元に戻りますか？</h3>
+            <p><strong>A.</strong> はい。子テーマを無効化して親テーマを有効化すれば、カスタマイズ前の状態に戻ります。子テーマのファイルは残るので、再度有効化すればカスタマイズが復活します。</p>
+        </section>
+
+        <section>
+            <h2>動作要件</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>項目</th>
+                        <th>要件</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td>WordPress</td><td>5.0 以上</td></tr>
+                    <tr><td>PHP</td><td>7.2 以上</td></tr>
+                    <tr><td>親テーマ</td><td>Backbone SEO LLMO（インストール済み）</td></tr>
+                    <tr><td>動作確認済み</td><td>WordPress 6.7</td></tr>
+                </tbody>
+            </table>
+        </section>
+
+        <section>
+            <h2>技術仕様</h2>
+            <ul>
+                <li>スタイル読み込み優先度: 30（親テーマのすべてのスタイル 10〜26 の後）</li>
+                <li>親テーマスタイルハンドル: <code>seo-optimus-style</code></li>
+                <li>テキストドメイン: <code>backbone-seo-llmo-child</code></li>
+                <li>キャッシュバスティング: 親テーマの設定を継承</li>
+                <li>ライセンス: GPL v2 or later</li>
+            </ul>
+        </section>
+
+        <figure class="infographic">
+            <img src="images/infographics/architecture.png" alt="子テーマのアーキテクチャ" class="lightbox-trigger">
+            <figcaption>図: 子テーマのファイル構成とアーキテクチャ</figcaption>
+        </figure>
+
+        <section>
+            <h2>参考リンク</h2>
+            <ul>
+                <li><a href="https://developer.wordpress.org/themes/advanced-topics/child-themes/" target="_blank" rel="noopener">WordPress Developer: Child Themes</a></li>
+                <li><a href="https://github.com/TsuyoshiKashiwazaki/wp-theme-backbone-seo-llmo" target="_blank" rel="noopener">親テーマ: Backbone SEO LLMO (GitHub)</a></li>
+                <li><a href="https://github.com/TsuyoshiKashiwazaki/wp-theme-backbone-seo-llmo-child" target="_blank" rel="noopener">子テーマ: Backbone SEO LLMO Child (GitHub)</a></li>
+            </ul>
+        </section>
+
+        <nav class="page-nav">
+            <a href="customization.html" class="prev">&laquo; カスタマイズ方法</a>
+            <span></span>
+        </nav>
+
+        <footer class="manual-footer">
+            <p>作者: <a href="https://www.tsuyoshikashiwazaki.jp/profile/" target="_blank" rel="noopener">Tsuyoshi Kashiwazaki</a></p>
+            <p>テーマ: Backbone SEO LLMO Child Theme v1.0.2</p>
+        </footer>
+    </main>
+
+    <div class="lightbox"></div>
+    <script src="js/manual.js"></script>
+</body>
+</html>

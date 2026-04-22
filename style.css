@@ -1,10 +1,15 @@
 /*
 Theme Name: Backbone SEO LLMO Child
 Template: wp-theme-backbone-seo-llmo-main
-Version: 1.0.1
+Version: 1.0.2
+Requires at least: 5.0
+Tested up to: 6.7
+Requires PHP: 7.2
 Description: Sample child theme for Backbone SEO LLMO theme. Customize freely!
 Author: Tsuyoshi Kashiwazaki
 Author URI: https://www.tsuyoshikashiwazaki.jp/profile/
+License: GPLv2 or later
+License URI: https://www.gnu.org/licenses/gpl-2.0.html
 Text Domain: backbone-seo-llmo-child
 */
 

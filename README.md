@@ -3,7 +3,7 @@
 ![WordPress](https://img.shields.io/badge/WordPress-5.0%2B-blue.svg)
 ![PHP](https://img.shields.io/badge/PHP-7.2%2B-purple.svg)
 ![License](https://img.shields.io/badge/license-GPL--2.0--or--later-green.svg)
-![Version](https://img.shields.io/badge/version-1.0.1-orange.svg)
+![Version](https://img.shields.io/badge/version-1.0.2-orange.svg)
 
 ![Backbone SEO LLMO Child Theme Screenshot](screenshot.png)
 
@@ -406,7 +406,7 @@ GNU General Public License for more details.
 
 ### Documentation
 
-- [WordPress Codex: 子テーマ](https://wpdocs.osdn.jp/%E5%AD%90%E3%83%86%E3%83%BC%E3%83%9E)
+- [WordPress Developer: Child Themes](https://developer.wordpress.org/themes/advanced-topics/child-themes/)
 - [親テーマドキュメント](https://github.com/TsuyoshiKashiwazaki/wp-theme-backbone-seo-llmo/blob/main/README.md)
 
 ---
@@ -429,5 +429,5 @@ WordPress, Child Theme, Backbone SEO LLMO, Customization, Theme Development, SEO
 
 **Developed by**: Tsuyoshi Kashiwazaki
 **Author URI**: https://www.tsuyoshikashiwazaki.jp/profile/
-**Version**: 1.0.1
-**Last Updated**: 2025-12-25
+**Version**: 1.0.2
+**Last Updated**: 2026-04-22

@@ -1,9 +1,9 @@
 === Backbone SEO LLMO Child ===
 Contributors: tsuyoshikashiwazaki
 Requires at least: 5.0
-Tested up to: 6.4
+Tested up to: 6.7
 Requires PHP: 7.2
-Stable tag: 1.0.1
+Stable tag: 1.0.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -64,6 +64,12 @@ Backbone SEO LLMO Childは、Backbone SEO LLMOテーマの公式サンプル子�
 
 == Changelog ==
 
+= 1.0.2 =
+* ドキュメントとコードの整合性を修正
+* カスタムJavaScriptのスタブファイルを追加
+* カスタマイズ例の説明を正確に修正
+* スタイル優先度の記載を修正
+
 = 1.0.1 =
 * 翻訳ファイル読み込み機能を追加
 
@@ -74,6 +80,9 @@ Backbone SEO LLMO Childは、Backbone SEO LLMOテーマの公式サンプル子�
 * 管理画面マニュアルページ追加
 
 == Upgrade Notice ==
+
+= 1.0.2 =
+ドキュメントとコードの整合性���修正。カスタマイズ例の説明を改善。
 
 = 1.0.1 =
 翻訳ファイル読み込み機能を追加。

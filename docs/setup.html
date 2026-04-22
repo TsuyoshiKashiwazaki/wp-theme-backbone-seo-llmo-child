@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>インストール・初期設定 - Backbone SEO LLMO Child Theme マニュアル</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <button class="hamburger-btn" aria-label="メニューを開く">&#9776;</button>
+    <nav class="sidebar">
+        <div class="sidebar-header">
+            <h2 style="color:#fff;">Child Theme</h2>
+            <span class="version">v1.0.2</span>
+            <img src="images/main-visual.png" alt="" style="width:100%;border-radius:4px;margin-top:8px;">
+        </div>
+        <ul>
+            <li><a href="index.html">概要</a></li>
+            <li><a href="setup.html">インストール・初期設定</a></li>
+            <li><a href="customization.html">カスタマイズ方法</a></li>
+            <li><a href="troubleshooting.html">トラブルシューティング</a></li>
+        </ul>
+    </nav>
+
+    <main class="content">
+        <h1>インストール・初期設定</h1>
+        <p class="lead">子テーマのインストールから有効化まで、ステップバイステップで解説します。</p>
+
+        <section>
+            <h2>前提条件</h2>
+            <div class="callout callout-tip">
+                <p>子テーマを使用するには、先に親テーマ「Backbone SEO LLMO」がインストールされている必要があります。親テーマは有効化する必要はありませんが、<code>/wp-content/themes/</code> ディレクトリに存在している必要があります。</p>
+            </div>
+        </section>
+
+        <section>
+            <h2>方法1: GitHubからインストール</h2>
+
+            <div class="step">
+                <div class="step-number">1</div>
+                <div class="step-body">
+                    <h3>親テーマをダウンロード</h3>
+                    <p><a href="https://github.com/TsuyoshiKashiwazaki/wp-theme-backbone-seo-llmo" target="_blank" rel="noopener">wp-theme-backbone-seo-llmo</a> からZIPをダウンロードします。</p>
+                </div>
+            </div>
+
+            <div class="step">
+                <div class="step-number">2</div>
+                <div class="step-body">
+                    <h3>親テーマをインストール</h3>
+                    <p>WordPress管理画面 &gt; <strong>外観 &gt; テーマ &gt; 新規追加 &gt; テーマのアップロード</strong> からZIPファイルをアップロードします。</p>
+                    <div class="callout callout-tip">
+                        <p>GitHubからダウンロードしたZIPを展開すると、ディレクトリ名が <code>wp-theme-backbone-seo-llmo-main</code> になることがあります。その場合は <code>backbone-seo-llmo</code> にリネームしてください。子テーマの <code>Template:</code> は <code>backbone-seo-llmo</code> を想定しています。</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="step">
+                <div class="step-number">3</div>
+                <div class="step-body">
+                    <h3>子テーマをダウンロード・インストール</h3>
+                    <p><a href="https://github.com/TsuyoshiKashiwazaki/wp-theme-backbone-seo-llmo-child" target="_blank" rel="noopener">wp-theme-backbone-seo-llmo-child</a> からZIPをダウンロードし、同様にアップロードします。</p>
+                </div>
+            </div>
+
+            <div class="step">
+                <div class="step-number">4</div>
+                <div class="step-body">
+                    <h3>子テーマを有効化</h3>
+                    <p>WordPress管理画面 &gt; <strong>外観 &gt; テーマ</strong> で「Backbone SEO LLMO Child」を見つけ、<strong>有効化</strong>をクリックします。</p>
+                </div>
+            </div>
+        </section>
+
+        <section>
+            <h2>テーマ一覧画面</h2>
+            <p>有効化すると、テーマ一覧で子テーマが「有効」と表示されます。</p>
+            <figure class="screenshot">
+                <img src="images/screenshots/01-theme-list.png" alt="テーマ一覧画面で子テーマが有効化されている状態" class="lightbox-trigger">
+                <figcaption>図: テーマ一覧画面（子テーマが有効化済み）</figcaption>
+            </figure>
+        </section>
+
+        <section>
+            <h2>方法2: 手動で作成</h2>
+            <p>既存の子テーマを使わず、ゼロから作成することもできます。</p>
+
+            <div class="step">
+                <div class="step-number">1</div>
+                <div class="step-body">
+                    <h3>ディレクトリを作成</h3>
+                    <pre><code>cd wp-content/themes/
+mkdir my-child-theme</code></pre>
+                </div>
+            </div>
+
+            <div class="step">
+                <div class="step-number">2</div>
+                <div class="step-body">
+                    <h3>style.css を作成（必須）</h3>
+                    <pre><code>/*
+Theme Name: My Child Theme
+Template: backbone-seo-llmo
+Version: 1.0.0
+*/</code></pre>
+                    <div class="callout callout-tip">
+                        <p><code>Template:</code> の値は親テーマのディレクトリ名と完全に一致させてください。大文字小文字も区別されます。</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="step">
+                <div class="step-number">3</div>
+                <div class="step-body">
+                    <h3>functions.php を作成（推奨）</h3>
+                    <pre><code>&lt;?php
+function my_child_enqueue_styles() {
+    wp_enqueue_style(
+        'backbone-child-style',
+        get_stylesheet_uri(),
+        array('seo-optimus-style')
+    );
+}
+add_action('wp_enqueue_scripts', 'my_child_enqueue_styles', 30);</code></pre>
+                    <div class="callout callout-tip">
+                        <p>親テーマのスタイルハンドル <code>seo-optimus-style</code> を依存関係に指定することで、正しい読み込み順序が保証されます。優先度は親テーマのすべてのスタイル（10〜26）より後の <code>30</code> を指定します。</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section>
+            <h2>インストール後の確認</h2>
+            <ul>
+                <li>サイトのフロントエンドが正常に表示されること</li>
+                <li>管理画面 &gt; 外観 &gt; テーマ で子テーマが「有効」になっていること</li>
+                <li>管理画面 &gt; 外観 &gt; テーママニュアル にアクセスできること</li>
+            </ul>
+        </section>
+
+        <nav class="page-nav">
+            <a href="index.html" class="prev">&laquo; 概要</a>
+            <a href="customization.html" class="next">カスタマイズ方法 &raquo;</a>
+        </nav>
+
+        <footer class="manual-footer">
+            <p>作者: <a href="https://www.tsuyoshikashiwazaki.jp/profile/" target="_blank" rel="noopener">Tsuyoshi Kashiwazaki</a></p>
+            <p>テーマ: Backbone SEO LLMO Child Theme v1.0.2</p>
+        </footer>
+    </main>
+
+    <div class="lightbox"></div>
+    <script src="js/manual.js"></script>
+</body>
+</html>

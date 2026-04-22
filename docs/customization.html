@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>カスタマイズ方法 - Backbone SEO LLMO Child Theme マニュアル</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <button class="hamburger-btn" aria-label="メニューを開く">&#9776;</button>
+    <nav class="sidebar">
+        <div class="sidebar-header">
+            <h2 style="color:#fff;">Child Theme</h2>
+            <span class="version">v1.0.2</span>
+            <img src="images/main-visual.png" alt="" style="width:100%;border-radius:4px;margin-top:8px;">
+        </div>
+        <ul>
+            <li><a href="index.html">概要</a></li>
+            <li><a href="setup.html">インストール・初期設定</a></li>
+            <li><a href="customization.html">カスタマイズ方法</a></li>
+            <li><a href="troubleshooting.html">トラブルシューティング</a></li>
+        </ul>
+    </nav>
+
+    <main class="content">
+        <h1>カスタマイズ方法</h1>
+        <p class="lead">子テーマでは CSS・PHP・テンプレートファイルの3つの方法でカスタマイズできます。functions.php には7つのカスタマイズ例がコメントで記載されています。</p>
+
+        <section>
+            <h2>管理画面の子テーママニュアル</h2>
+            <p>WordPress管理画面の <strong>外観 &gt; テーママニュアル</strong> から、カスタマイズガイドをいつでも確認できます。</p>
+            <figure class="screenshot">
+                <img src="images/screenshots/03-menu-location.png" alt="管理画面サイドバーのテーママニュアルメニュー位置" class="lightbox-trigger">
+                <figcaption>図: 外観メニュー内の「テーママニュアル」の位置</figcaption>
+            </figure>
+            <figure class="screenshot">
+                <img src="images/screenshots/02-manual-page.png" alt="管理画面内の子テーママニュアルページ" class="lightbox-trigger">
+                <figcaption>図: 管理画面内の子テーママニュアルページ</figcaption>
+            </figure>
+        </section>
+
+        <figure class="infographic">
+            <img src="images/infographics/customization-flow.png" alt="カスタマイズの流れ" class="lightbox-trigger">
+            <figcaption>図: 子テーマカスタマイズの流れ</figcaption>
+        </figure>
+
+        <section>
+            <h2>1. CSS カスタマイズ</h2>
+            <p><code>style.css</code> にカスタムCSSを追加するだけで、サイトの見た目を変更できます。</p>
+            <pre><code>/* ヘッダーの背景色を変更 */
+.site-header {
+    background: #2c3e50 !important;
+}
+
+/* リンクの色を変更 */
+a {
+    color: #e74c3c;
+}
+
+/* サイトタイトルのフォントサイズを変更 */
+.site-title {
+    font-size: 2.5em;
+}</code></pre>
+            <div class="callout callout-tip">
+                <p>子テーマの <code>style.css</code> は親テーマの後に読み込まれるため、同じセレクタであれば子テーマの指定が優先されます。</p>
+            </div>
+        </section>
+
+        <section>
+            <h2>2. PHP カスタマイズ（functions.php）</h2>
+            <p><code>functions.php</code> にカスタム関数を追加します。子テーマの <code>functions.php</code> は親テーマを上書きするのではなく、<strong>両方が実行</strong>されます。</p>
+
+            <h3>例1: カスタムJavaScriptを追加</h3>
+            <pre><code>function backbone_child_enqueue_scripts() {
+    wp_enqueue_script(
+        'backbone-child-custom-script',
+        get_stylesheet_directory_uri() . '/js/custom.js',
+        array('jquery'),
+        wp_get_theme()-&gt;get('Version'),
+        true
+    );
+}
+add_action('wp_enqueue_scripts', 'backbone_child_enqueue_scripts', 20);</code></pre>
+
+            <h3>例2: 新しいウィジェットエリアを追加</h3>
+            <pre><code>function backbone_child_widgets_init() {
+    register_sidebar(array(
+        'name'          =&gt; 'Custom Widget Area',
+        'id'            =&gt; 'custom-widget-area',
+        'before_widget' =&gt; '&lt;div id="%1$s" class="widget %2$s"&gt;',
+        'after_widget'  =&gt; '&lt;/div&gt;',
+        'before_title'  =&gt; '&lt;h2 class="widget-title"&gt;',
+        'after_title'   =&gt; '&lt;/h2&gt;',
+    ));
+}
+add_action('widgets_init', 'backbone_child_widgets_init');</code></pre>
+
+            <h3>例3: カスタム投稿タイプを追加</h3>
+            <pre><code>function backbone_child_register_post_types() {
+    register_post_type('portfolio', array(
+        'labels' =&gt; array(
+            'name'          =&gt; 'Portfolio',
+            'singular_name' =&gt; 'Portfolio Item',
+        ),
+        'public'       =&gt; true,
+        'has_archive'  =&gt; true,
+        'show_in_rest' =&gt; true,
+        'supports'     =&gt; array('title', 'editor', 'thumbnail', 'excerpt'),
+    ));
+}
+add_action('init', 'backbone_child_register_post_types');</code></pre>
+
+            <h3>例4: 抜粋文の長さを変更</h3>
+            <pre><code>function backbone_child_excerpt_length($length) {
+    return 30; // デフォルトは55文字
+}
+add_filter('excerpt_length', 'backbone_child_excerpt_length');</code></pre>
+
+            <h3>例5: カスタムフックを追加（テンプレートカスタマイズ用）</h3>
+            <pre><code>function backbone_child_custom_content() {
+    echo '&lt;div class="custom-content"&gt;カスタムコンテンツ&lt;/div&gt;';
+}
+add_action('backbone_before_content', 'backbone_child_custom_content');</code></pre>
+            <div class="callout callout-tip">
+                <p>この例は子テーマで独自のアクションフックを定義するパターンです。テンプレートファイル（例: <code>header.php</code>）を子テーマにコピーし、表示したい位置に <code>&lt;?php do_action('backbone_before_content'); ?&gt;</code> を追記してください。</p>
+            </div>
+
+            <h3>例6: 親テーマの関数を上書き（プラガブル関数パターン）</h3>
+            <pre><code>if (!function_exists('backbone_custom_function')) {
+    function backbone_custom_function() {
+        // カスタム実装
+    }
+}</code></pre>
+            <div class="callout callout-tip">
+                <p>この例は WordPress のプラガブル関数パターンの書き方を示しています。親テーマが <code>function_exists()</code> で囲んだ関数を提供している場合に、子テーマで同名の関数を先に定義することで上書きできます。実際に上書き可能な関数は親テーマのソースコードを確認してください。</p>
+            </div>
+
+            <h3>例7: アイキャッチ画像のサイズを追加</h3>
+            <pre><code>function backbone_child_image_sizes() {
+    add_image_size('custom-large', 1200, 630, true);
+    add_image_size('custom-medium', 800, 600, false);
+}
+add_action('after_setup_theme', 'backbone_child_image_sizes');</code></pre>
+            <div class="callout callout-tip">
+                <p>これらの例はすべて <code>functions.php</code> にコメントとして記載されています。例1〜4、例7はコメントを外すだけで有効化できます。例5・例6はWordPressの一般的なカスタマイズパターンの記述例です。使用する場合は各例の補足説明を参照してください。</p>
+            </div>
+        </section>
+
+        <section>
+            <h2>3. テンプレートファイルのカスタマイズ</h2>
+            <p>親テーマのテンプレートファイルを子テーマにコピーして編集すると、子テーマ側のファイルが優先されます。</p>
+            <pre><code># 例: header.php をカスタマイズ
+cp ../backbone-seo-llmo/header.php ./header.php
+# header.php を編集</code></pre>
+            <div class="callout callout-tip">
+                <p>カスタマイズしたいファイルだけをコピーしてください。全ファイルをコピーする必要はありません。不要なファイルをコピーすると、親テーマの更新が反映されなくなります。</p>
+            </div>
+        </section>
+
+        <section>
+            <h2>ファイル構成</h2>
+            <pre><code>backbone-seo-llmo-child/
+├── style.css        # 必須: テーマ情報 + カスタムCSS
+├── functions.php    # 推奨: カスタム関数
+├── screenshot.png   # テーマプレビュー画像
+├── readme.txt       # WordPress標準ドキュメント
+├── README.md        # GitHub用ドキュメント
+└── docs/            # このマニュアル
+    ├── index.html
+    ├── setup.html
+    ├── customization.html
+    └── troubleshooting.html</code></pre>
+        </section>
+
+        <nav class="page-nav">
+            <a href="setup.html" class="prev">&laquo; インストール・初期設定</a>
+            <a href="troubleshooting.html" class="next">トラブルシューティング &raquo;</a>
+        </nav>
+
+        <footer class="manual-footer">
+            <p>作者: <a href="https://www.tsuyoshikashiwazaki.jp/profile/" target="_blank" rel="noopener">Tsuyoshi Kashiwazaki</a></p>
+            <p>テーマ: Backbone SEO LLMO Child Theme v1.0.2</p>
+        </footer>
+    </main>
+
+    <div class="lightbox"></div>
+    <script src="js/manual.js"></script>
+</body>
+</html>
